@@ -67,4 +67,16 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 
 ## Runtime
 
-No runtime build since then has notes yet.
+### 2026.200.0.1146 (30 November 2026)
+
+#### In-Game Bugs Fixed
+
+- In-Game: [YYC] In YYC builds, catching an out-of-range array read with `try`/`catch` no longer makes every later `array_get()` call, including `struct[$ array[i]]` lookups, throw the same out-of-range error again for the rest of the game. [#16504](https://github.com/YoYoGames/GameMaker-Bugs/issues/16504)
+
+<br>
+
+#### Build Bugs Fixed
+
+- When a build fails because the project can't be loaded, for example because an asset's file is missing, the build's error output now names the cause and the missing file instead of being empty.
+
+<br>
