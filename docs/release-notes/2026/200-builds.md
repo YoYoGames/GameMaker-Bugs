@@ -6,11 +6,11 @@ layout: home
 
 IDE 2026.200.0.1220 and runtime 2026.200.0.1148, updated 2 December 2026.
 
-What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
+What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
 
-## IDE
+## 2 December 2026
 
-### 2026.200.0.1220 (2 December 2026)
+### IDE 2026.200.0.1220
 
 #### Features Added Or Changed
 
@@ -29,7 +29,21 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 
 <br>
 
-### 2026.200.0.1219 (1 December 2026)
+### Runtime 2026.200.0.1148
+
+#### In-Game Bugs Fixed
+
+- In-Game: [GX.games] GX.games builds now keep the previous frame on screen until the new room draws, instead of flashing black for a frame when changing rooms. [#10286](https://github.com/YoYoGames/GameMaker-Bugs/issues/10286)
+- In-Game: [Windows] On Windows, videos played with `video_open()` now release their graphics and decoding resources when they finish, instead of using up more each time a video is played.
+
+<br>
+
+<hr>
+<br>
+
+## 1 December 2026
+
+### IDE 2026.200.0.1219
 
 #### Features Added Or Changed
 
@@ -81,21 +95,7 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 
 <br>
 
-<hr>
-<br>
-
-## Runtime
-
-### 2026.200.0.1148 (2 December 2026)
-
-#### In-Game Bugs Fixed
-
-- In-Game: [GX.games] GX.games builds now keep the previous frame on screen until the new room draws, instead of flashing black for a frame when changing rooms. [#10286](https://github.com/YoYoGames/GameMaker-Bugs/issues/10286)
-- In-Game: [Windows] On Windows, videos played with `video_open()` now release their graphics and decoding resources when they finish, instead of using up more each time a video is played.
-
-<br>
-
-### 2026.200.0.1147 (1 December 2026)
+### Runtime 2026.200.0.1147
 
 #### Features Added Or Changed
 
@@ -119,7 +119,12 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 
 <br>
 
-### 2026.200.0.1146 (30 November 2026)
+<hr>
+<br>
+
+## 30 November 2026
+
+### Runtime 2026.200.0.1146
 
 #### In-Game Bugs Fixed
 
