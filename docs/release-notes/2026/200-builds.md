@@ -4,11 +4,30 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1219 and runtime 2026.200.0.1146, updated 1 December 2026.
+IDE 2026.200.0.1220 and runtime 2026.200.0.1148, updated 2 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
 
 ## IDE
+
+### 2026.200.0.1220 (2 December 2026)
+
+#### Features Added Or Changed
+
+- **Bug report project notice**
+    - In the Report a GameMaker Bug and Create Bug Package dialogs, the tooltip for including your project now says that submitted projects may be processed by automated tools. If you don't want that, it suggests sending a small sample project that shows the issue instead.
+
+<br>
+
+#### IDE Bugs Fixed
+
+- Double-clicking an empty line in Code Editor 2 and dragging now selects steadily from that line to the pointer, instead of the selection jumping around as you drag over lines with and without text. [#16524](https://github.com/YoYoGames/GameMaker-Bugs/issues/16524)
+- A box (Alt) selection in Code Editor 2 that runs past the end of short or empty lines now stays in the same columns on every line, so the highlight is a clean rectangle and text typed afterwards lines up on all lines. [#16532](https://github.com/YoYoGames/GameMaker-Bugs/issues/16532)
+- The Start Page no longer redraws constantly while idle, so the IDE uses less GPU and battery while it is open.
+- The Code Editor 2 Theme list in Preferences now shows other skins' built-in themes alongside the current skin's own, read-only and usable without copying first, and the chosen theme stays selected when you change skin. [#16518](https://github.com/YoYoGames/GameMaker-Bugs/issues/16518)
+- Closing a project while the debugger is in its own window no longer leaves that window blank when you reopen the project, and the debugger opens in it again on your next debug run. [#16494](https://github.com/YoYoGames/GameMaker-Bugs/issues/16494)
+
+<br>
 
 ### 2026.200.0.1219 (1 December 2026)
 
@@ -66,6 +85,39 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 <br>
 
 ## Runtime
+
+### 2026.200.0.1148 (2 December 2026)
+
+#### In-Game Bugs Fixed
+
+- In-Game: [GX.games] GX.games builds now keep the previous frame on screen until the new room draws, instead of flashing black for a frame when changing rooms. [#10286](https://github.com/YoYoGames/GameMaker-Bugs/issues/10286)
+- In-Game: [Windows] On Windows, videos played with `video_open()` now release their graphics and decoding resources when they finish, instead of using up more each time a video is played.
+
+<br>
+
+### 2026.200.0.1147 (1 December 2026)
+
+#### Features Added Or Changed
+
+- **Build errors list every missing asset**
+    - If your project lists assets whose files are missing, for example after a source-control merge, the build now names every one of them in its error output and stops before compiling, where before it stopped at the first missing file. Missing assets in prefab libraries are reported the same way.
+
+- **Safer command-line access key**
+    - When building from the command line, you can now give the access key in the `IGOR_ACCESS_KEY` environment variable or in a file with `--akFile=<path>`, instead of `--ak=<key>`. This keeps the key out of the process list where other users on the same machine could see it, which is safer on shared CI machines. `--ak` still takes priority, so existing scripts keep working.
+
+<br>
+
+#### In-Game Bugs Fixed
+
+- In-Game: `font_cache_glyph()` now returns a `texture` field naming the texture page the glyph is cached on, so glyphs from dynamic fonts draw correctly when the font's glyph cache spans more than one texture page. [#16493](https://github.com/YoYoGames/GameMaker-Bugs/issues/16493)
+
+<br>
+
+#### Build Bugs Fixed
+
+- [YYC] YYC builds now compile without an "undeclared identifier" error when an instance variable is incremented or decremented inside a ternary or `??` expression, such as `var _id = refuse ? -1 : next_id++;`. [#16516](https://github.com/YoYoGames/GameMaker-Bugs/issues/16516)
+
+<br>
 
 ### 2026.200.0.1146 (30 November 2026)
 
