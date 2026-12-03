@@ -4,9 +4,41 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1220 and runtime 2026.200.0.1148, updated 2 December 2026.
+IDE 2026.200.0.1222 and runtime 2026.200.0.1150, updated 3 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
+
+## 3 December 2026
+
+### IDE 2026.200.0.1222
+
+#### Features Added Or Changed
+
+- **IDE uses the power-saving GPU on laptops**
+    - On laptops with two GPUs, the IDE now runs on the integrated, power-saving GPU by default, using Direct3D 11 on Windows or Vulkan on any platform. Desktops keep using the high-performance GPU, and on macOS and Linux the setting is on by default for machines with a battery. You can change this with the new "Prefer the power-saving GPU" option in General Settings, which takes effect after you restart the IDE. On Intel Macs with two GPUs, the IDE also stays on the integrated GPU when it uses the OpenGL renderer.
+
+- **Pulled project changes apply without reopening**
+    - If a source control pull changes the project file while the project is open, the IDE now adds and removes the pulled assets, folders and room order without closing and reopening the project. Your unsaved edits stay unsaved, and if the pull removed an asset that still has unsaved edits, the prompt lists it so you can keep it or let it go. While the project file still has merge conflicts, the other pulled changes wait until the conflicts are resolved, and a single prompt now lists changed and deleted assets together.
+
+- **Text carets follow system blink settings**
+    - Text carets in the code editor, text fields, the Image Editor's text tool and the GML Visual toolbox search now blink at your operating system's rate. On Windows and Linux they also stop blinking and stay visible after the system's timeout, and if you've turned off caret blinking in your system settings, the caret stays steady. A caret that isn't blinking no longer makes the IDE redraw, so an idle text field with focus doesn't keep the IDE busy.
+
+- **No Reload prompt for assets without unsaved edits**
+    - When files change on disk while a project is open, for example after a source control pull, assets with no unsaved edits now reload straight away, and the Reload prompt only appears for assets with unsaved edits. A deleted asset that the project file still lists stays in the Asset Browser as a missing asset, its editors close, and it loads again if its files come back.
+
+<br>
+
+#### IDE Bugs Fixed
+
+- In Code Editor 2, "Open Parent Event" now scrolls to the parent's event when the parent object is already open with all events in a single view, so the view no longer stays on another event while your typing goes to the off-screen one. [#16525](https://github.com/YoYoGames/GameMaker-Bugs/issues/16525)
+- After a source control pull leaves files with merge conflicts, the "Merge conflicts: not reloaded" notice now stays on top of the Reload prompt even when more changes arrive, and closing the notice returns keyboard focus to the Reload prompt.
+- Feather now recognises enums declared in an extension's GML file, so scripts that use them get hover info and code completion, and this info updates when the extension's file changes on disk. [#16514](https://github.com/YoYoGames/GameMaker-Bugs/issues/16514)
+- When you pull changes from source control while a project is open, the IDE now waits for the pull to finish before asking about deleted assets that have unsaved edits, no longer saves over files the pull is still writing, and treats an asset renamed by the pull as deleted rather than changed.
+
+<br>
+
+<hr>
+<br>
 
 ## 2 December 2026
 
