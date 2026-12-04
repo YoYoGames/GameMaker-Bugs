@@ -4,11 +4,55 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1222 and runtime 2026.200.0.1150, updated 3 December 2026.
+IDE 2026.200.0.1225 and runtime 2026.200.0.1151, updated 4 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
 
+## 4 December 2026
+
+### IDE 2026.200.0.1225
+
+#### Crash/Stability Fixes
+
+- The IDE no longer crashes now and then when you edit sprite frames in the Image Editor or duplicate a sprite. [#15090](https://github.com/YoYoGames/GameMaker-Bugs/issues/15090) [#16266](https://github.com/YoYoGames/GameMaker-Bugs/issues/16266)
+
+<br>
+
+#### IDE Bugs Fixed
+
+- Playing sprite animations in the Inspector preview or the Image Editor now redraws the IDE once per animation frame instead of twice and skips windows that haven't changed, which reduces CPU and battery use.
+- The IDE now picks up changes made outside it even when its file watcher is overwhelmed, for example by a large source control pull.
+- Clicking HTML5 or Mac in an extension's Platform Settings list now ticks that platform and opens its properties, even without a tvOS licence, where before clicking HTML5 did nothing and clicking Mac ticked HTML5. [#16549](https://github.com/YoYoGames/GameMaker-Bugs/issues/16549)
+- In Code Editor 2, duplicating a multi-line selection that ends at the end of the last line (such as Select All in a script with no final empty line) now puts the copy on new lines below instead of joining its first line onto the last selected line. [#16547](https://github.com/YoYoGames/GameMaker-Bugs/issues/16547)
+- Comment and Uncomment on a box selection in the Code Editor now work line by line, commenting each line's selected part (or adding `//` to each line if the box has no width), and they no longer depend on the corner you started dragging from or skip the last line. [#16546](https://github.com/YoYoGames/GameMaker-Bugs/issues/16546)
+
+<br>
+
+#### Prefab Bugs Fixed
+
+- The Prefab Library now shows the new contents straight away when you reinstall a prefab collection over one with the same package ID and version, and it now lists installed collections that share a name but have different package IDs as separate entries, with the package ID added to the name, instead of merging their assets into one entry. [#16479](https://github.com/YoYoGames/GameMaker-Bugs/issues/16479)
+
+<br>
+
+<hr>
+<br>
+
 ## 3 December 2026
+
+### IDE 2026.200.0.1224
+
+#### Features Added Or Changed
+
+- **Fewer redraws from hidden content**
+    - The IDE no longer redraws a whole window when something keeps updating while it is scrolled out of view or inside a collapsed dock, such as a blinking text cursor, an animation or a progress bar. This reduces CPU and energy use while the IDE is idle.
+
+<br>
+
+#### IDE Bugs Fixed
+
+- The Image Editor no longer redraws its window about 60 times a second while it is open and idle, which reduces CPU and battery use.
+
+<br>
 
 ### IDE 2026.200.0.1222
 
