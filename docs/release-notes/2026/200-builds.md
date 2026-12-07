@@ -4,13 +4,73 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1225 and runtime 2026.200.0.1151, updated 4 December 2026.
+IDE 2026.200.0.1228 and runtime 2026.200.0.1155, updated 7 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
+
+## 7 December 2026
+
+### IDE 2026.200.0.1228
+
+#### Features Added Or Changed
+
+- **Split Workspace moves the right-clicked tab [#16161](https://github.com/YoYoGames/GameMaker-Bugs/issues/16161)**
+    - If you right-click a tab that isn't currently showing and choose Split Workspace Vertically or Horizontally, that tab now moves into the new pane, beside the tab you were looking at. Splitting from the current tab, or from a pane's only tab, still adds a new blank workspace as before.
+
+- **Flexible workspace splitting**
+    - Split Workspace now splits only the pane you use it on, horizontally or vertically, as many times as you like, and Close Split gives that pane's space to the pane beside it. Detached windows get their own splits. Workspaces saved this way still open in older versions, with the panes side by side.
+
+<br>
+
+#### Crash/Stability Fixes
+
+- An unexpected error in a background file operation now gets logged instead of closing the IDE, and later file operations carry on as normal.
+
+<br>
+
+#### IDE Bugs Fixed
+
+- When a change made on disk while the project is open alters the room order (for example, after a git pull), the Asset Browser's Room Order list now shows the new order and Arrange options such as Send To Top work on its rows again.
+- Choosing "Keep my version" after a source control pull or other outside change to the project now saves only the project file and the assets listed in the prompt, rather than also rewriting unrelated files such as platform options that then showed up as unexpected changes in source control.
+- After Show Hash fails in the Android keystore settings, unrelated Output window text no longer gets copied into the key hash field later, and using Show Hash or Import no longer leaves extra background work running in the IDE.
+- Close Split Workspace now closes each tab in the pane the same way as closing it yourself, so the Sequence Editor and Debugger save their window layouts and a Welcome tab closed this way no longer reappears the next time you start the IDE.
+- Closing a split workspace pane now frees the memory it used, so the IDE's memory use no longer keeps growing as you repeatedly split and close workspaces or reopen projects.
+- Reopening a project whose split workspace had only the Debugger (or another tab that isn't saved in the layout) in its first pane no longer leaves an empty first column with the other workspace squeezed into the right half.
+- On systems set to a language that uses a decimal comma (such as German, French or Spanish), reopening a project now restores each workspace at its saved zoom level instead of a much larger one (for example, 1.5 coming back as 15), and layouts saved by earlier versions also load at the correct zoom.
+- Dragging an editor window (such as the Object Editor) by its title bar and dropping it outside every IDE window now moves it into a new IDE window with its own workspace, instead of throwing an error and leaving the editor where it was.
+- After you move a code editor tab to another workspace pane, by dragging it or with Split Workspace, the Edit menu now follows that tab, so selecting another tab in the old pane no longer removes the editor's Edit menu entries and selecting the moved tab updates the menu straight away.
+- [Windows, Linux] Focusing a Code Editor 2 tab in a detached or second window now puts the code editor's Edit menu on that window's menu bar, rather than on the main window's bar in place of its own Edit menu.
+- Dragging a workspace tab onto another IDE window's tab strip now moves the windows tied to it (such as a room's undocked Layers window) along with it, and the old window's menu and toolbar no longer stay pointed at the moved workspace.
+- Resolving merge conflicts in the project file with a merge tool, or by copying the resolved file over it, now merges the changes in place instead of bringing up the Reload prompt as if the project were a deleted asset with unsaved edits.
+- When a pull with the project open delivers an object's file before the project file that adds or renames its sprite, the object now picks up the new sprite reference instead of keeping its old copy, the Missing assets notice lists references to assets the project doesn't include, and a new "References emptied" notice lists references to assets removed by the pull that the referring asset's file still names.
+- In Code Editor 2, undoing text typed into a box selection or with multiple carets now removes it several characters at a time, as it does with a single caret, instead of one character at a time. [#16545](https://github.com/YoYoGames/GameMaker-Bugs/issues/16545)
+- In Code Editor 2, typing /// to autofill a JSDoc header, applying a Feather quick fix or using Rename Identifier now keeps the cursor where you were editing instead of moving it to the bottom of the script, and undo now reverts only the text that changed. [#16550](https://github.com/YoYoGames/GameMaker-Bugs/issues/16550)
+
+<br>
+
+### Runtime 2026.200.0.1155
+
+#### In-Game Bugs Fixed
+
+- In-Game: [YYC] On YYC, `++` and `--` on a variable that exists only as a static (for example inside a constructor's methods) now start from the static's value, as on the VM, instead of failing with an "argument is unset" error, and reading that variable again after a `++` or `--` inside a ternary or `??` branch now gives the updated value. [#16542](https://github.com/YoYoGames/GameMaker-Bugs/issues/16542)
+- In-Game: [Android] On Android 14 and later, a two-finger swipe on a touchpad now registers as mouse wheel scrolling (`mouse_wheel_up()` and `mouse_wheel_down()`) instead of moving the mouse.
+- In-Game: `draw_text_color()` and `draw_text_colour()` now draw characters from dynamic (TrueType) fonts correctly when the font's glyphs are spread across more than one texture page. [#16557](https://github.com/YoYoGames/GameMaker-Bugs/issues/16557)
+
+<br>
+
+<hr>
+<br>
 
 ## 4 December 2026
 
 ### IDE 2026.200.0.1225
+
+#### Features Added Or Changed
+
+- **Fewer redraws from hidden content**
+    - The IDE no longer redraws a whole window when something keeps updating while it is scrolled out of view or inside a collapsed dock, such as a blinking text cursor, an animation or a progress bar. This reduces CPU and energy use while the IDE is idle.
+
+<br>
 
 #### Crash/Stability Fixes
 
@@ -25,6 +85,7 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 - Clicking HTML5 or Mac in an extension's Platform Settings list now ticks that platform and opens its properties, even without a tvOS licence, where before clicking HTML5 did nothing and clicking Mac ticked HTML5. [#16549](https://github.com/YoYoGames/GameMaker-Bugs/issues/16549)
 - In Code Editor 2, duplicating a multi-line selection that ends at the end of the last line (such as Select All in a script with no final empty line) now puts the copy on new lines below instead of joining its first line onto the last selected line. [#16547](https://github.com/YoYoGames/GameMaker-Bugs/issues/16547)
 - Comment and Uncomment on a box selection in the Code Editor now work line by line, commenting each line's selected part (or adding `//` to each line if the box has no width), and they no longer depend on the corner you started dragging from or skip the last line. [#16546](https://github.com/YoYoGames/GameMaker-Bugs/issues/16546)
+- The Image Editor no longer redraws its window about 60 times a second while it is open and idle, which reduces CPU and battery use.
 
 <br>
 
@@ -38,21 +99,6 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 <br>
 
 ## 3 December 2026
-
-### IDE 2026.200.0.1224
-
-#### Features Added Or Changed
-
-- **Fewer redraws from hidden content**
-    - The IDE no longer redraws a whole window when something keeps updating while it is scrolled out of view or inside a collapsed dock, such as a blinking text cursor, an animation or a progress bar. This reduces CPU and energy use while the IDE is idle.
-
-<br>
-
-#### IDE Bugs Fixed
-
-- The Image Editor no longer redraws its window about 60 times a second while it is open and idle, which reduces CPU and battery use.
-
-<br>
 
 ### IDE 2026.200.0.1222
 
@@ -107,10 +153,27 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 
 ### Runtime 2026.200.0.1148
 
+#### Features Added Or Changed
+
+- **Build errors list every missing asset**
+    - If your project lists assets whose files are missing, for example after a source-control merge, the build now names every one of them in its error output and stops before compiling, where before it stopped at the first missing file. Missing assets in prefab libraries are reported the same way.
+
+- **Safer command-line access key**
+    - When building from the command line, you can now give the access key in the `IGOR_ACCESS_KEY` environment variable or in a file with `--akFile=<path>`, instead of `--ak=<key>`. This keeps the key out of the process list where other users on the same machine could see it, which is safer on shared CI machines. `--ak` still takes priority, so existing scripts keep working.
+
+<br>
+
+#### Build Bugs Fixed
+
+- [YYC] YYC builds now compile without an "undeclared identifier" error when an instance variable is incremented or decremented inside a ternary or `??` expression, such as `var _id = refuse ? -1 : next_id++;`. [#16516](https://github.com/YoYoGames/GameMaker-Bugs/issues/16516)
+
+<br>
+
 #### In-Game Bugs Fixed
 
 - In-Game: [GX.games] GX.games builds now keep the previous frame on screen until the new room draws, instead of flashing black for a frame when changing rooms. [#10286](https://github.com/YoYoGames/GameMaker-Bugs/issues/10286)
 - In-Game: [Windows] On Windows, videos played with `video_open()` now release their graphics and decoding resources when they finish, instead of using up more each time a video is played.
+- In-Game: `font_cache_glyph()` now returns a `texture` field naming the texture page the glyph is cached on, so glyphs from dynamic fonts draw correctly when the font's glyph cache spans more than one texture page. [#16493](https://github.com/YoYoGames/GameMaker-Bugs/issues/16493)
 
 <br>
 
@@ -171,30 +234,6 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 
 <br>
 
-### Runtime 2026.200.0.1147
-
-#### Features Added Or Changed
-
-- **Build errors list every missing asset**
-    - If your project lists assets whose files are missing, for example after a source-control merge, the build now names every one of them in its error output and stops before compiling, where before it stopped at the first missing file. Missing assets in prefab libraries are reported the same way.
-
-- **Safer command-line access key**
-    - When building from the command line, you can now give the access key in the `IGOR_ACCESS_KEY` environment variable or in a file with `--akFile=<path>`, instead of `--ak=<key>`. This keeps the key out of the process list where other users on the same machine could see it, which is safer on shared CI machines. `--ak` still takes priority, so existing scripts keep working.
-
-<br>
-
-#### In-Game Bugs Fixed
-
-- In-Game: `font_cache_glyph()` now returns a `texture` field naming the texture page the glyph is cached on, so glyphs from dynamic fonts draw correctly when the font's glyph cache spans more than one texture page. [#16493](https://github.com/YoYoGames/GameMaker-Bugs/issues/16493)
-
-<br>
-
-#### Build Bugs Fixed
-
-- [YYC] YYC builds now compile without an "undeclared identifier" error when an instance variable is incremented or decremented inside a ternary or `??` expression, such as `var _id = refuse ? -1 : next_id++;`. [#16516](https://github.com/YoYoGames/GameMaker-Bugs/issues/16516)
-
-<br>
-
 <hr>
 <br>
 
@@ -202,14 +241,14 @@ What each build of this beta added after its first release (IDE 2026.200.0.1217 
 
 ### Runtime 2026.200.0.1146
 
-#### In-Game Bugs Fixed
-
-- In-Game: [YYC] In YYC builds, catching an out-of-range array read with `try`/`catch` no longer makes every later `array_get()` call, including `struct[$ array[i]]` lookups, throw the same out-of-range error again for the rest of the game. [#16504](https://github.com/YoYoGames/GameMaker-Bugs/issues/16504)
-
-<br>
-
 #### Build Bugs Fixed
 
 - When a build fails because the project can't be loaded, for example because an asset's file is missing, the build's error output now names the cause and the missing file instead of being empty.
+
+<br>
+
+#### In-Game Bugs Fixed
+
+- In-Game: [YYC] In YYC builds, catching an out-of-range array read with `try`/`catch` no longer makes every later `array_get()` call, including `struct[$ array[i]]` lookups, throw the same out-of-range error again for the rest of the game. [#16504](https://github.com/YoYoGames/GameMaker-Bugs/issues/16504)
 
 <br>
