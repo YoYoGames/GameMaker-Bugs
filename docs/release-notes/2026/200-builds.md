@@ -4,9 +4,31 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1228 and runtime 2026.200.0.1155, updated 7 December 2026.
+IDE 2026.200.0.1230 and runtime 2026.200.0.1156, updated 8 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
+
+## 8 December 2026
+
+### IDE 2026.200.0.1230
+
+#### Crash/Stability Fixes
+
+- Pressing Ctrl+C on a room instance that overrides an object variable with the same name as the project no longer closes the IDE, and copying such an instance or duplicating its room now works again instead of silently doing nothing. [#16563](https://github.com/YoYoGames/GameMaker-Bugs/issues/16563)
+- When a keyboard shortcut fails, such as Ctrl+C on an instance in the Room Editor, the IDE now logs the error and keeps running instead of closing, as the matching menu command already did. [#16563](https://github.com/YoYoGames/GameMaker-Bugs/issues/16563)
+
+<br>
+
+#### IDE Bugs Fixed
+
+- Pasting into a box selection in Code Editor 2 now leaves every caret straight after the pasted text, including on lines with tabs before the box and when pasting several lines, so what you type next lands in the right place on every line. [#16558](https://github.com/YoYoGames/GameMaker-Bugs/issues/16558)
+- In paths made of straight lines, the first segment is no longer always drawn in the highlight colour, and hovering over a segment now highlights that segment instead of the next one, in both the Path Editor and path layers in the Room Editor. [#16551](https://github.com/YoYoGames/GameMaker-Bugs/issues/16551)
+- The error and warning counts in the Output window no longer cover the Find and Replace bar, and now move to the bar's left while it is open, or are hidden until it closes if the window is too narrow to fit them. [#16572](https://github.com/YoYoGames/GameMaker-Bugs/issues/16572)
+
+<br>
+
+<hr>
+<br>
 
 ## 7 December 2026
 
