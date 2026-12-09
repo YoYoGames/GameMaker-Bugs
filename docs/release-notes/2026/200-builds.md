@@ -4,9 +4,28 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1230 and runtime 2026.200.0.1156, updated 8 December 2026.
+IDE 2026.200.0.1231 and runtime 2026.200.0.1157, updated 9 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
+
+## 9 December 2026
+
+### IDE 2026.200.0.1231
+
+#### IDE Bugs Fixed
+
+- In Code Editor 2, the current line is now highlighted only in the event or script you are editing (or the one you used last when another window has focus), rather than on the first line of every event in an object. [#16579](https://github.com/YoYoGames/GameMaker-Bugs/issues/16579)
+- In Code Editor 2, characters that rise above their font's line height, such as brackets in some fonts, are now drawn in full on the first line of an object event instead of having their tops cut off. [#16577](https://github.com/YoYoGames/GameMaker-Bugs/issues/16577)
+- In a split workspace, the code preview that appears when you hover over Code Editor 2's vertical scroll bar now shows next to the scroll bar in the pane holding the code, instead of sometimes appearing in the other pane. [#16576](https://github.com/YoYoGames/GameMaker-Bugs/issues/16576)
+- A tab released after dragging now slides smoothly back into place, and other animated movement and colour fades in the IDE play smoothly again. [#16575](https://github.com/YoYoGames/GameMaker-Bugs/issues/16575)
+- Renaming an asset with refactoring turned on now also updates scripts containing a negated bracketed number such as `-(-1)`, a keyword used as a struct key such as `{ static: true }`, or a comment after a `#macro` on the last line, and Feather no longer reports keyword struct keys as errors. [#16581](https://github.com/YoYoGames/GameMaker-Bugs/issues/16581)
+- In Code Editor 2 notes, a sprite image added with a project:// link now shows at its full height in the Markdown preview, so the next line is no longer drawn over it and an image on the last line is no longer cut off. [#16553](https://github.com/YoYoGames/GameMaker-Bugs/issues/16553)
+- Adding a variable to a child object's Variable Definitions no longer resets its inherited List variables to their original values or overwrites its parent's overrides of those Lists. [#16574](https://github.com/YoYoGames/GameMaker-Bugs/issues/16574)
+
+<br>
+
+<hr>
+<br>
 
 ## 8 December 2026
 
