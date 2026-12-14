@@ -4,9 +4,70 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1231 and runtime 2026.200.0.1157, updated 9 December 2026.
+IDE 2026.200.0.1235 and runtime 2026.200.0.1161, updated 14 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
+
+## 14 December 2026
+
+### IDE 2026.200.0.1235
+
+#### Features Added Or Changed
+
+- **GMRT version shown in the IDE header [#16599](https://github.com/YoYoGames/GameMaker-Bugs/issues/16599)**
+    - The version numbers at the top right of the IDE now show the installed GMRT version next to the IDE version, and the runtime label now reads "GMS2 Runtime". The runtime that the selected target doesn't build with is dimmed, and clicking any of the version labels copies all three versions to the clipboard.
+
+- **Lock Origin in the sprite Inspector [#6703](https://github.com/YoYoGames/GameMaker-Bugs/issues/6703)**
+    - The sprite Inspector now has a Lock Origin checkbox, the same setting as the padlock in the Sprite Editor, so you can lock or unlock a sprite's origin without opening the Sprite Editor. While it is ticked, the origin fields are greyed out, and the change can be undone and redone.
+
+- **Mouse wheel scroll preference [#16586](https://github.com/YoYoGames/GameMaker-Bugs/issues/16586)**
+    - The Code Editor preferences have a new "Lines to scroll per mouse wheel notch" setting in the Scrollbars section, which can be set from 1 to 50 and applies to open editors straight away. It defaults to 3 lines, so on Windows and Linux one notch now scrolls 3 lines instead of 6, and the General Settings scrolling speed still scales it.
+
+- **Smooth scrolling in Code Editor 2 [#14501](https://github.com/YoYoGames/GameMaker-Bugs/issues/14501) [#16464](https://github.com/YoYoGames/GameMaker-Bugs/issues/16464)**
+    - Code Editor 2 has a new Smooth Scrolling preference, off by default. When it is on, each mouse wheel step glides the view to its new position instead of jumping there, and dragging the scroll bar, using the keyboard or moving the caret stops the glide straight away.
+
+- **Smooth trackpad scrolling [#8218](https://github.com/YoYoGames/GameMaker-Bugs/issues/8218) [#5304](https://github.com/YoYoGames/GameMaker-Bugs/issues/5304)**
+    - Scrolling with a trackpad now follows your fingers smoothly in code editors, the Room Editor, workspaces and other scrollable areas, instead of jumping a line or more at a time. Zooming and scrolling through tabs with a trackpad now move one step at a time, and mouse wheel scrolling works the same as before.
+
+<br>
+
+#### IDE Bugs Fixed
+
+- The code completion list in Code Editor 2 now updates an object's icon when the object is given a different sprite or its sprite is edited, instead of showing the old sprite until the IDE is restarted. [#16567](https://github.com/YoYoGames/GameMaker-Bugs/issues/16567)
+- Opening Search & Replace with its shortcut (Ctrl+Shift+F) while it is docked in a collapsed dock now expands the dock and shows the search box. [#16603](https://github.com/YoYoGames/GameMaker-Bugs/issues/16603)
+- The Code Editor's code analysis progress bar now closes if the language server stops, crashes or stops reporting progress partway through, instead of staying on screen.
+- When a missing asset arrives in a project that is already open (for example after a source control pull), assets with unsaved edits that refer to it now get those references back and keep their edits, so saving no longer writes the references empty, and sprites pulled in from a different GameMaker version's format are no longer marked as modified and rewritten on the next save.
+- The manual preview that Alt+F1 opens in the Code Editor now shows the function's signature at the top, has margins around its text, sizes the parameter-name column to fit the names, and wraps its text inside the preview instead of cutting it off on the right. [#16589](https://github.com/YoYoGames/GameMaker-Bugs/issues/16589)
+- In Code Editor 2, the Alt+F1 preview of event_inherited() now names the object that owns each event in its tab (for example "Create (obj_parent)"), updates the tab to the event at the top as you scroll, widens the tab to fit the full name, and keeps the last event's pinned header visible at the end of the preview. [#16595](https://github.com/YoYoGames/GameMaker-Bugs/issues/16595)
+- The IDE now uses less CPU and energy while it sits idle with a project open, because it no longer wakes background threads many times a second.
+
+<br>
+
+#### Other Changes
+
+- [macOS] The macOS IDE now ships with the same .NET 8 runtime patch release as the Windows and Linux IDEs.
+
+<br>
+
+### Runtime 2026.200.0.1161
+
+#### Crash/Stability Fixes
+
+- [macOS] Building a game on an Apple Silicon Mac now works reliably, without random crashes while the project is loading.
+
+<br>
+
+#### In-Game Bugs Fixed
+
+- In-Game: `point_direction()` now gives precise results for very small differences at large coordinates on all targets, including YYC builds (for example, 180 instead of 0), returns exactly 180 for a move straight left on macOS instead of 179.999985, and always returns a result below 360. [#16607](https://github.com/YoYoGames/GameMaker-Bugs/issues/16607)
+- In-Game: [HTML5] On HTML5, `vertex_submit()` and `vertex_submit_ext()` now accept a texture page ID, such as the one `font_get_info().texture` returns, instead of throwing an error, and `texture_prefetch()` now prepares a page that hasn't been drawn yet, so `texture_is_ready()` returns true afterwards. [#16594](https://github.com/YoYoGames/GameMaker-Bugs/issues/16594)
+- In-Game: [HTML5] On HTML5, `static_set()` now works on structs loaded with `json_parse()`: `instanceof()` reports the new constructor, calling `static_get()` on such a struct no longer makes arrays and other values pass `is_struct()`, and a struct's methods print the same index every time. [#16593](https://github.com/YoYoGames/GameMaker-Bugs/issues/16593)
+- In-Game: [HTML5 YYC] Struct literals with fields, such as `{ a: 1 }`, no longer create an extra hidden function reference each time they run in YYC and HTML5 games. This cuts garbage collector work and memory churn to match VM builds. [#16583](https://github.com/YoYoGames/GameMaker-Bugs/issues/16583)
+
+<br>
+
+<hr>
+<br>
 
 ## 9 December 2026
 
