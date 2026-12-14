@@ -128,6 +128,9 @@ The repository has multiple systems to prevent duplicate issue reports:
 - Allows maintainers to comment `/duplicate` to add the duplicate label
 - Used when manual review confirms a duplicate
 
+### Old Version Check
+`old_version_check.yml` reads the `IDE v...` line the IDE's bug reporter writes on new issues and adds `update_gm` (which comments, then closes the issue as Not Planned) when it is on an older release line than the current one of its kind. The current lines are the first LTS and Beta entries on `docs/index.md`, so keeping the front page current keeps this check current. Reports from the line just replaced count as current for 5 days after the front page changes. Web-template reports and internal builds (9.9.x) are skipped. It is a dry run, logging its decision in the job summary, unless the repository variable `UPDATE_GM_AUTO_MODE` is `on`.
+
 ### Dependencies for Duplicate Detection
 The enhanced workflow requires these Python packages:
 - `PyGithub` - GitHub API interaction
