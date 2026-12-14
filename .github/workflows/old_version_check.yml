@@ -1,0 +1,52 @@
+name: Old Version Check
+
+# Adds `update_gm` to new reports filed from an IDE on an older release line
+# than the current LTS or Beta, which starts the Update GameMaker Required
+# Label workflow. See .github/workflows/actions/old_version_check.py for the rule.
+#
+# Runs as a dry run (logs the decision in the job summary, adds no label)
+# unless the repository variable UPDATE_GM_AUTO_MODE is set to `on`.
+
+on:
+  issues:
+    types:
+      - opened
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: ${{ !contains(github.event.issue.labels.*.name, 'update_gm') }}
+    runs-on: ubuntu-latest
+
+    steps:
+      # Full history: the release notes front page's history on the default
+      # branch gives when each release line went up.
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Check the reported version
+        id: check
+        env:
+          GRACE_DAYS: "5"
+          UPDATE_GM_AUTO_MODE: ${{ vars.UPDATE_GM_AUTO_MODE }}
+        run: python .github/workflows/actions/old_version_check.py
+
+      # The label has to be added by the app, not GITHUB_TOKEN: labels added
+      # with GITHUB_TOKEN don't trigger other workflows.
+      - name: Generate App token
+        if: steps.check.outputs.old == 'true' && vars.UPDATE_GM_AUTO_MODE == 'on'
+        uses: actions/create-github-app-token@v3.2.0
+        id: generate-token
+        with:
+          client-id: ${{ secrets.AUTOMATON_APP_ID }}
+          private-key: ${{ secrets.AUTOMATON_PRIVATE_KEY }}
+
+      - name: Add update_gm
+        if: steps.check.outputs.old == 'true' && vars.UPDATE_GM_AUTO_MODE == 'on'
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue edit "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --add-label update_gm
