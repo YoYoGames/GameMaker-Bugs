@@ -73,7 +73,7 @@ body:
       multiple: true
       options:
         - 2026.1.1 LTS
-        - 2026.100 Betas
+        - 2026.200 Betas
     validations:
       required: true
       
