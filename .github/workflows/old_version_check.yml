@@ -21,14 +21,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Full history: the release notes front page's history on the default
+      # branch gives when each release line went up.
       - uses: actions/checkout@v6
         with:
-          sparse-checkout: .github/workflows/actions
+          fetch-depth: 0
 
       - name: Check the reported version
         id: check
         env:
-          GH_TOKEN: ${{ github.token }}
           GRACE_DAYS: "5"
           UPDATE_GM_AUTO_MODE: ${{ vars.UPDATE_GM_AUTO_MODE }}
         run: python .github/workflows/actions/old_version_check.py

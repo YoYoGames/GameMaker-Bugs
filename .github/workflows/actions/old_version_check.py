@@ -5,29 +5,27 @@ The current releases come from the release notes front page (docs/index.md):
 the first entry under the LTS heading is the current stable line and the first
 entry under the Beta heading is the current beta line. A report is old when its
 IDE version is on an older line than the current one of the same kind (stable
-or beta). For a few days after a new line goes up on the front page, reports
-from the line it replaced still count as current, so people have time to
-update.
+or beta). For a few days after a new line reaches the front page on the default
+branch, reports from the line it replaced still count as current, so people
+have time to update.
 
 Only the version line the IDE's bug reporter writes ("IDE v2026.1.1.34 ...")
 is read. Reports filed through the web templates, and internal builds, are
 left alone.
 
-Writes `old=true|false` to $GITHUB_OUTPUT and the decision to the job summary.
+Needs the repository checked out with full history (the front page's history
+on the default branch gives when each line went up). Writes `old=true|false`
+to $GITHUB_OUTPUT and the decision to the job summary.
 """
 
-import base64
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
-from urllib.error import HTTPError
-from urllib.parse import quote
-from urllib.request import Request, urlopen
 
 
-API_URL = "https://api.github.com"
 INDEX_PATH = "docs/index.md"
 HISTORY_DEPTH = 30
 
@@ -37,23 +35,10 @@ INDEX_HEADING = re.compile(r"^##\s+(.*?)\s*$")
 INDEX_ENTRY = re.compile(r"^####\s+\[(\d{4})\.(\d+)[\].]")
 
 
-def request(token, url):
-    req = Request(
-        url,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-    )
-    try:
-        with urlopen(req, timeout=30) as response:
-            return json.loads(response.read().decode("utf-8"))
-    except HTTPError as error:
-        raise RuntimeError(
-            f"GitHub API request failed (GET {url}, HTTP {error.code}): "
-            f"{error.read().decode('utf-8')}"
-        ) from error
+def git(*args):
+    return subprocess.run(
+        ["git", *args], check=True, capture_output=True, text=True, encoding="utf-8"
+    ).stdout
 
 
 def reported_version(body):
@@ -63,6 +48,15 @@ def reported_version(body):
         return None
     match = IDE_VERSION.match(section.group(2))
     return tuple(int(part) for part in match.groups()) if match else None
+
+
+def skip_reason(version):
+    """Return why a report is left alone without looking at the releases, or None."""
+    if version is None:
+        return "no IDE version line from the bug reporter"
+    if version[0] < 2000:
+        return "internal build"
+    return None
 
 
 def parse_index(text):
@@ -93,28 +87,25 @@ def parse_index(text):
     return lines
 
 
-def release_history(token, repository, ref):
+def release_history(ref="HEAD"):
     """Read the current lines, when each went up, and which line each replaced.
 
-    Walks the front page's recent commits from `ref` back. Returns a dict per
-    kind: {"current": line, "since": datetime, "previous": line or None}.
+    Walks the front page's first-parent history from `ref`, so a change merged
+    from a pull request is dated by its merge commit (when it reached the
+    branch), not by when it was committed on the pull request's branch.
+    Returns a dict per kind: {"current": line, "since": datetime, "previous": line or None}.
     """
-    commits = request(
-        token,
-        f"{API_URL}/repos/{repository}/commits"
-        f"?path={quote(INDEX_PATH)}&sha={quote(ref)}&per_page={HISTORY_DEPTH}",
-    )
+    log = git(
+        "log", "--first-parent", f"-n{HISTORY_DEPTH}", "--format=%H %cI", ref, "--", INDEX_PATH
+    ).split()
+    commits = list(zip(log[0::2], log[1::2]))
     if not commits:
         raise RuntimeError(f"No commits found for {INDEX_PATH} at {ref}")
 
     history = {}
-    for commit in commits:
-        content = request(
-            token,
-            f"{API_URL}/repos/{repository}/contents/{quote(INDEX_PATH)}?ref={commit['sha']}",
-        )
-        lines = parse_index(base64.b64decode(content["content"]).decode("utf-8"))
-        date = datetime.fromisoformat(commit["commit"]["committer"]["date"].replace("Z", "+00:00"))
+    for sha, committed in commits:
+        lines = parse_index(git("show", f"{sha}:{INDEX_PATH}"))
+        date = datetime.fromisoformat(committed.replace("Z", "+00:00"))
 
         if not history:
             for kind in ("stable", "beta"):
@@ -139,14 +130,8 @@ def release_history(token, repository, ref):
 
 
 def classify(version, history, now, grace):
-    """Return (old, reason) for a reported IDE version."""
-    if version is None:
-        return False, "no IDE version line from the bug reporter"
-
+    """Return (old, reason) for a reported IDE version that skip_reason() let through."""
     year, minor = version[0], version[1]
-    if year < 2000:
-        return False, "internal build"
-
     kind = "beta" if minor >= 100 else "stable"
     line = (year, minor)
     entry = history[kind]
@@ -163,19 +148,17 @@ def classify(version, history, now, grace):
 
 
 def main():
-    token = os.environ["GH_TOKEN"]
-    repository = os.environ["GITHUB_REPOSITORY"]
     grace = timedelta(days=int(os.environ.get("GRACE_DAYS", "5")))
     mode = os.environ.get("UPDATE_GM_AUTO_MODE") or "dry-run"
 
     with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
-        event = json.load(event_file)
-    issue = event["issue"]
-    ref = event["repository"]["default_branch"]
+        issue = json.load(event_file)["issue"]
 
     version = reported_version(issue.get("body"))
-    history = release_history(token, repository, ref)
-    old, reason = classify(version, history, datetime.now(timezone.utc), grace)
+    reason = skip_reason(version)
+    old = False
+    if reason is None:
+        old, reason = classify(version, release_history(), datetime.now(timezone.utc), grace)
 
     shown = ".".join(str(part) for part in version) if version else "none"
     if old:
