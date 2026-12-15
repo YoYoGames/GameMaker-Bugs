@@ -4,9 +4,38 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1235 and runtime 2026.200.0.1161, updated 14 December 2026.
+IDE 2026.200.0.1236 and runtime 2026.200.0.1162, updated 15 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
+
+## 15 December 2026
+
+### IDE 2026.200.0.1236
+
+#### IDE Bugs Fixed
+
+- Feather no longer reports GM2064 ("does not exist in object's Variable Definitions") for a variable in the struct passed to instance_create_layer() or instance_create_depth() when that variable comes from a parent object's Variable Definitions, whether or not the child overrides it. [#16621](https://github.com/YoYoGames/GameMaker-Bugs/issues/16621) [#11564](https://github.com/YoYoGames/GameMaker-Bugs/issues/11564) [#964](https://github.com/YoYoGames/GameMaker-Bugs/issues/964)
+- Bracket matching and Go To Matching Brace in Code Editor 2 now find brackets in code that follows a block comment's closing */ on the same line, and escaped quotes inside strings no longer throw them off. [#16616](https://github.com/YoYoGames/GameMaker-Bugs/issues/16616)
+
+<br>
+
+### Runtime 2026.200.0.1162
+
+#### Crash/Stability Fixes
+
+- UDP servers created with `network_create_server()` no longer crash on a malformed packet with an invalid payload size, and now pass such packets to the Async Networking event as raw data.
+
+<br>
+
+#### Build Bugs Fixed
+
+- The build now leaves out, with a warning naming the asset and its library, a prefab library asset (such as a sprite, room or object) whose files are missing and that nothing in the game or library uses, instead of failing. Code that refers to such an asset by name gets a compile error naming the asset and its library. A missing script, extension, included file or note, or a missing asset that another library asset uses, still fails the build, but the error now names the library as well as the asset, so it no longer looks like an asset missing from your own project.
+- [macOS] macOS games run from a zipped package, as in remote runs on a Mac, now ignore files left over from earlier runs, so a missing file or game no longer loads an old copy and leftovers from an older project no longer crash the game.
+
+<br>
+
+<hr>
+<br>
 
 ## 14 December 2026
 
