@@ -4,9 +4,57 @@ layout: home
 
 # GameMaker 2026.200.0 Beta: changes by build
 
-IDE 2026.200.0.1236 and runtime 2026.200.0.1162, updated 15 December 2026.
+IDE 2026.200.0.1239 and runtime 2026.200.0.1165, updated 18 December 2026.
 
 What each build of this beta added after its first release (IDE 2026.200.0.1217 and runtime 2026.200.0.1145), by day, newest first. [GameMaker 2026.200.0 Beta](\release-notes\2026\200) has all of its changes sorted together, and the download links.
+
+## 18 December 2026
+
+### IDE 2026.200.0.1239
+
+#### Features Added Or Changed
+
+- **Nine-slice origin option [#16465](https://github.com/YoYoGames/GameMaker-Bugs/issues/16465)**
+    - The Room Editor and Sequence Editor can now place a stretched nine-slice sprite's origin the same way the game does, so an origin inside a border stays fixed to that border instead of drifting as the sprite stretches. New projects use this behaviour. Existing projects keep the old behaviour through the new "Legacy nine-slice origin behaviour" option under Game Options > Main > General > Deprecated Behaviours, which a configuration can override.
+
+- **Sprite icons in room creation code headers [#16602](https://github.com/YoYoGames/GameMaker-Bugs/issues/16602)**
+    - In Code Editor 2, when you view a room's creation code, the header above each instance's creation code now shows the sprite icon of the instance's object, the same icon its object's tab uses. This also applies to the sticky header that stays visible while you scroll and to the header in the minimap preview. Objects without a sprite, and the room's own header, still show the object icon.
+
+<br>
+
+#### IDE Bugs Fixed
+
+- With "Automatically delete old runtimes" turned on, the IDE now deletes runtimes older than the active one the next time it starts, including the runtime it used before an IDE update or runtime switch, and "Clean Runtimes Now" now removes the other installed runtimes instead of leaving most of them behind. [#16614](https://github.com/YoYoGames/GameMaker-Bugs/issues/16614) [#16548](https://github.com/YoYoGames/GameMaker-Bugs/issues/16548) [#2053](https://github.com/YoYoGames/GameMaker-Bugs/issues/2053)
+- [Linux] On Linux, the IDE now scales its interface to match the desktop's scaling setting rather than the monitor's physical DPI, so it no longer appears too large on laptops or too small on large monitors, with changes to desktop scaling taking effect after an IDE restart and any previously saved IDE scaling override reset once to 100% on the first start or preferences import. [#12129](https://github.com/YoYoGames/GameMaker-Bugs/issues/12129)
+
+<br>
+
+### Runtime 2026.200.0.1165
+
+#### Features Added Or Changed
+
+- **Legacy nine-slice origin option [#16465](https://github.com/YoYoGames/GameMaker-Bugs/issues/16465)**
+    - A new **Legacy nine-slice origin** option in Main Game Options (General > Legacy) controls how a nine-slice sprite's origin moves when the sprite is stretched. With the option off, the origin stays in place inside the fixed borders and only moves with the stretched middle section, while with it on, the origin scales with the whole sprite as before. New projects use the new behaviour, and existing projects have the option switched on so they keep their current behaviour.
+
+<br>
+
+#### Crash/Stability Fixes
+
+- Looking up an asset by name (for example with `asset_get_index()`) no longer crashes the game when unnamed particle systems exist, such as ones created with `part_system_create()`. [#16596](https://github.com/YoYoGames/GameMaker-Bugs/issues/16596)
+
+<br>
+
+#### In-Game Bugs Fixed
+
+- In-Game: Text placed on a room's asset layer no longer appears in the game when it is disabled in the Room Editor. [#16580](https://github.com/YoYoGames/GameMaker-Bugs/issues/16580)
+- In-Game: `array_union()`, `array_unique()`, `array_unique_ext()` and `array_intersection()` now give the right results for arrays of numbers, booleans and int64 values on 32-bit targets such as GX.games, instead of dropping different values as duplicates (for example, `array_union([1,2,3,4], [5,6])` returned `[1]`). [#16631](https://github.com/YoYoGames/GameMaker-Bugs/issues/16631) [#16633](https://github.com/YoYoGames/GameMaker-Bugs/issues/16633)
+- In-Game: Nine-slice sprites stretched by scaling now keep their origin on the same sprite pixel when the origin is inside a fixed border, so they no longer drift as they stretch and precise collisions line up with where the sprite is drawn, while projects with the legacy nine-slice origin option on keep the old behaviour where the origin moves with the scale, now without inconsistent results that depended on the order instances were tested in. [#16465](https://github.com/YoYoGames/GameMaker-Bugs/issues/16465)
+- In-Game: [HTML5] Stretched nine-slice sprites in HTML5 games now keep their origin in the same place relative to their fixed borders, as on other targets, when the legacy nine-slice origin option is off, and collision checks use the same origin as the drawn sprite. [#16465](https://github.com/YoYoGames/GameMaker-Bugs/issues/16465)
+
+<br>
+
+<hr>
+<br>
 
 ## 15 December 2026
 
